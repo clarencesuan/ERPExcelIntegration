@@ -1,0 +1,12 @@
+{
+  "name": "neureo-erp-excel-integration-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "office-addin",
+    "backend"
+  ],
+  "scripts": {
+    "check": "echo 'Prototype scaffold created'"
+  }
+}
