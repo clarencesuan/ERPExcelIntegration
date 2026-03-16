@@ -5,7 +5,7 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>8d50f7f8-8fec-4939-8e76-60a61d618e77</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>NeuREO</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="NeuREO ERP Add-in"/>
@@ -32,8 +32,9 @@
           <ExtensionPoint xsi:type="PrimaryCommandSurface">
             <CustomTab id="NeuREO.ERP.Tab">
               <Label resid="Tab.Label"/>
-              <Group id="NeuREO.ERP.Group.Main">
-                <Label resid="Group.Main.Label"/>
+
+              <Group id="NeuREO.ERP.Group.Session">
+                <Label resid="Group.Session.Label"/>
                 <Control xsi:type="Button" id="NeuREO.Connect">
                   <Label resid="Btn.Connect.Label"/>
                   <Supertip>
@@ -49,6 +50,24 @@
                     <FunctionName>connectCommand</FunctionName>
                   </Action>
                 </Control>
+                <Control xsi:type="Button" id="NeuREO.Settings">
+                  <Label resid="Btn.Settings.Label"/>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SettingsPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="NeuREO.Help">
+                  <Label resid="Btn.Help.Label"/>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>HelpPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+
+              <Group id="NeuREO.ERP.Group.DataOps">
+                <Label resid="Group.DataOps.Label"/>
                 <Control xsi:type="Button" id="NeuREO.LoadTemplate">
                   <Label resid="Btn.LoadTemplate.Label"/>
                   <Action xsi:type="ShowTaskpane">
@@ -74,20 +93,6 @@
                     <FunctionName>submitCommand</FunctionName>
                   </Action>
                 </Control>
-                <Control xsi:type="Button" id="NeuREO.Settings">
-                  <Label resid="Btn.Settings.Label"/>
-                  <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>SettingsPane</TaskpaneId>
-                    <SourceLocation resid="Taskpane.Url"/>
-                  </Action>
-                </Control>
-                <Control xsi:type="Button" id="NeuREO.Help">
-                  <Label resid="Btn.Help.Label"/>
-                  <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>HelpPane</TaskpaneId>
-                    <SourceLocation resid="Taskpane.Url"/>
-                  </Action>
-                </Control>
               </Group>
             </CustomTab>
           </ExtensionPoint>
@@ -106,7 +111,8 @@
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Tab.Label" DefaultValue="NeuREO ERP"/>
-        <bt:String id="Group.Main.Label" DefaultValue="Operations"/>
+        <bt:String id="Group.Session.Label" DefaultValue="Session"/>
+        <bt:String id="Group.DataOps.Label" DefaultValue="Data Operations"/>
         <bt:String id="Btn.Connect.Label" DefaultValue="Connect"/>
         <bt:String id="Btn.LoadTemplate.Label" DefaultValue="Load Template"/>
         <bt:String id="Btn.RefreshMetadata.Label" DefaultValue="Refresh Metadata"/>

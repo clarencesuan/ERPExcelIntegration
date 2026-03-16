@@ -73,6 +73,7 @@ A **metadata-driven Office Add-in + secure backend** is the best fit for dynamic
 .
 ├── README.md
 ├── docs/
+│   ├── deployment-installer-guide.md
 │   └── implementation-plan.md
 ├── office-addin/
 │   ├── manifest.xml
@@ -118,6 +119,9 @@ A **metadata-driven Office Add-in + secure backend** is the best fit for dynamic
 4. Deploy backend + metadata service in secure environment (DEV/UAT/PROD).
 5. Configure Entra ID app registrations and SSO trust.
 6. Use environment-based config and secret managers.
+7. For Windows pilot/offline distribution, generate `neureo-erp-addin-installer.exe` using the scripts in `installer/windows`.
+
+See full operational steps in `docs/deployment-installer-guide.md`.
 
 ## 6) Security considerations
 
