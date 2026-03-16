@@ -1,0 +1,9 @@
+{
+  "name": "neureo-office-addin",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/taskpane/App.tsx",
+  "scripts": {
+    "build": "echo 'Build placeholder for Office add-in bundling'"
+  }
+}

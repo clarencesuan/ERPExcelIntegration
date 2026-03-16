@@ -1,0 +1,107 @@
+{
+  "endpoints": [
+    {
+      "endpointKey": "ap-invoice-upload-v1",
+      "displayName": "AP Invoice Upload",
+      "endpointUrl": "/erp/api/ap/invoices/bulk",
+      "method": "POST",
+      "payloadRoot": "invoices",
+      "allowedRoles": ["ERP_AP_UPLOAD"],
+      "fields": [
+        {
+          "name": "invoiceNumber",
+          "label": "Invoice Number",
+          "type": "string",
+          "required": true,
+          "maxLength": 30,
+          "targetPath": "invoiceHeader.invoiceNumber",
+          "duplicateKey": true,
+          "helpText": "Unique supplier invoice number"
+        },
+        {
+          "name": "supplierCode",
+          "label": "Supplier Code",
+          "type": "string",
+          "required": true,
+          "maxLength": 20,
+          "targetPath": "invoiceHeader.supplierCode",
+          "helpText": "Supplier master code"
+        },
+        {
+          "name": "invoiceDate",
+          "label": "Invoice Date",
+          "type": "date",
+          "required": true,
+          "format": "yyyy-mm-dd",
+          "targetPath": "invoiceHeader.invoiceDate"
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "string",
+          "required": true,
+          "allowedValues": ["USD", "EUR", "AED"],
+          "targetPath": "invoiceHeader.currency"
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "required": true,
+          "targetPath": "invoiceHeader.amount"
+        }
+      ]
+    },
+    {
+      "endpointKey": "journal-upload-v1",
+      "displayName": "Journal Upload",
+      "endpointUrl": "/erp/api/gl/journals/bulk",
+      "method": "POST",
+      "payloadRoot": "journals",
+      "allowedRoles": ["ERP_JOURNAL_UPLOAD"],
+      "fields": [
+        {
+          "name": "journalBatch",
+          "label": "Journal Batch",
+          "type": "string",
+          "required": true,
+          "maxLength": 40,
+          "targetPath": "header.batchName",
+          "duplicateKey": true
+        },
+        {
+          "name": "journalName",
+          "label": "Journal Name",
+          "type": "string",
+          "required": true,
+          "maxLength": 40,
+          "targetPath": "header.journalName",
+          "duplicateKey": true
+        },
+        {
+          "name": "accountCode",
+          "label": "Account Code",
+          "type": "string",
+          "required": true,
+          "maxLength": 25,
+          "targetPath": "line.accountCode"
+        },
+        {
+          "name": "drCr",
+          "label": "DR/CR",
+          "type": "string",
+          "required": true,
+          "allowedValues": ["DR", "CR"],
+          "targetPath": "line.drCr"
+        },
+        {
+          "name": "lineAmount",
+          "label": "Line Amount",
+          "type": "number",
+          "required": true,
+          "targetPath": "line.amount"
+        }
+      ]
+    }
+  ]
+}
